@@ -141,7 +141,7 @@ def test_agent_sdk_history_and_effort(platform, effort, stream):
     assert history[2]["tool_call_id"] == "call_test"
 
 
-@pytest.mark.parametrize("model", ["MiniMax-M3", "MiniMax-M2.7", "saved-custom-id"])
+@pytest.mark.parametrize("model", ["MiniMax-M4", "MiniMax-M3", "MiniMax-M2.7", "saved-custom-id"])
 def test_saved_models_are_not_replaced(platform, monkeypatch, model):
     platform.llm_models = [model]
     monkeypatch.setattr(Settings.model_settings, "DEFAULT_LLM_MODEL", model)
@@ -264,6 +264,7 @@ async def test_discovered_models_keep_saved_and_media(
     ids = [
         "MiniMax-M2.5",
         "MiniMax-M3",
+        "MiniMax-M4",
         "MiniMax-M2.7",
         "saved-custom-id",
         "image-01",
@@ -297,6 +298,7 @@ async def test_discovered_models_keep_saved_and_media(
     expected = (
         [
             "MiniMax-M3.1-Flash",
+            "MiniMax-M4",
             "MiniMax-M3",
             "MiniMax-M2.7",
             "saved-custom-id",

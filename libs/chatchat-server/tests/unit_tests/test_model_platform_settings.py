@@ -23,7 +23,7 @@ def test_minimax_platform_endpoints():
         assert platform.platform_type == "minimax"
         assert platform.api_base_url == endpoints[0]
         assert platform.anthropic_api_base_url == endpoints[1]
-        assert platform.llm_models == ["MiniMax-M3.1-Flash", "MiniMax-M3"]
+        assert platform.llm_models == ["MiniMax-M3.1-Flash", "MiniMax-M4", "MiniMax-M3"]
 
 
 def test_saved_platform_configuration_round_trip():

@@ -474,6 +474,7 @@ class ApiModelSettings(BaseFileSettings):
                 "api_concurrencies": 5,
                 "llm_models": [
                     "MiniMax-M3.1-Flash",
+                    "MiniMax-M4",
                     "MiniMax-M3",
                 ],
             }),
@@ -486,6 +487,7 @@ class ApiModelSettings(BaseFileSettings):
                 "api_concurrencies": 5,
                 "llm_models": [
                     "MiniMax-M3.1-Flash",
+                    "MiniMax-M4",
                     "MiniMax-M3",
                 ],
             }),

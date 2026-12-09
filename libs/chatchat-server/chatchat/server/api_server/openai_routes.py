@@ -130,7 +130,7 @@ async def list_models() -> Dict:
             models = await client.models.list()
             items = models.data
             if config.get("platform_type") == "minimax":
-                current = ["MiniMax-M3.1-Flash", "MiniMax-M3"]
+                current = ["MiniMax-M3.1-Flash", "MiniMax-M4", "MiniMax-M3"]
                 saved = config.get("llm_models", [])
                 saved = saved if isinstance(saved, list) else []
                 items = [
@@ -140,7 +140,7 @@ async def list_models() -> Dict:
                         or x.id.startswith(("MiniMax-Text-", "abab"))
                     )
                 ]
-                items.sort(key=lambda x: current.index(x.id) if x.id in current else 2)
+                items.sort(key=lambda x: current.index(x.id) if x.id in current else len(current))
             return [{**x.model_dump(), "platform_name": name} for x in items]
         except Exception:
             logger.exception(f"failed request to platform: {name}")
