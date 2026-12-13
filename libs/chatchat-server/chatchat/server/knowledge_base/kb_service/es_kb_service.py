@@ -214,8 +214,12 @@ class ESKBService(KBService):
             file_path = docs[0].metadata.get("source")
             query = {
                 "query": {
-                    "term": {"metadata.source.keyword": file_path},
-                    "term": {"_index": self.index_name},
+                    "bool": {
+                        "must": [
+                            {"term": {"metadata.source.keyword": file_path}},
+                            {"term": {"_index": self.index_name}},
+                        ]
+                    }
                 }
             }
             # 注意设置size，默认返回10个。
